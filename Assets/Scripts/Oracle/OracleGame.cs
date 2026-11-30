@@ -133,6 +133,7 @@ public class OracleGame : MonoBehaviour
     void IniciarFase(int n)
     {
         fase = n;
+        if (n > 1) SonidosJuego.Fase2();
         foreach (Carta c in cartas) Destroy(c.rt.gameObject);
         cartas.Clear();
         for (int i = 0; i < enSlot.Length; i++) enSlot[i] = null;
@@ -406,6 +407,7 @@ public class OracleGame : MonoBehaviour
         ActualizarProgreso();
         Mensaje("¡CORRECTO!", Acierto);
         Flash(Acierto);
+        SonidosJuego.Acierto();
 
         if (colocadasFase >= totalFase) CompletarFase();
         else CrearCartaEnSlot(slot);
@@ -419,6 +421,7 @@ public class OracleGame : MonoBehaviour
         z.flash = -1f;
         Mensaje("¡ERROR! ESO NO ES " + NombreCat[z.cat], Fallo);
         Flash(Fallo);
+        SonidosJuego.Error();
         if (vidas <= 0) Perder("¡FALLASTE!", texCorazonVacio);
     }
 

@@ -51,12 +51,15 @@ public class MinijuegoManager : MonoBehaviour
         if (!Jugando) return;
         estrellas++;
         ActualizarContador();
+        SonidosLaberinto.Estrella();
         escalaContador = 1.4f;
     }
 
     public void Perder()
     {
         if (!Jugando) return;
+        SonidosLaberinto.Choque();
+        SonidosLaberinto.PararMusica();   // la música se apaga al perder
         Jugando = false;
         MostrarFin("¡FALLASTE!", "ESTRELLAS: " + estrellas + "/" + total, iconoFallo, Color.white);
     }
@@ -68,6 +71,8 @@ public class MinijuegoManager : MonoBehaviour
         if (estrellas >= total)
         {
             Jugando = false;
+            SonidosLaberinto.Estrella();   // sonido de victoria
+            SonidosLaberinto.PararMusica(); // la música se apaga al ganar
             EstadoJuego.minijuegoGanado = true;
             EstadoJuego.minijuegoGanadoEscena = SceneManager.GetActiveScene().name;
 
@@ -116,16 +121,8 @@ public class MinijuegoManager : MonoBehaviour
         Keyboard k = Keyboard.current;
         if (k != null)
         {
-            if ((k.upArrowKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame) && seleccion != 0)
-            {
-                Seleccionar(0);
-                SonidoBotonesGlobal.ReproducirClick();
-            }
-            if ((k.downArrowKey.wasPressedThisFrame || k.sKey.wasPressedThisFrame) && seleccion != 1)
-            {
-                Seleccionar(1);
-                SonidoBotonesGlobal.ReproducirClick();
-            }
+            if (k.upArrowKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame) Seleccionar(0);
+            if (k.downArrowKey.wasPressedThisFrame || k.sKey.wasPressedThisFrame) Seleccionar(1);
 
             bool confirmar = k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame
                           || k.spaceKey.wasPressedThisFrame || k.eKey.wasPressedThisFrame;
@@ -168,7 +165,6 @@ public class MinijuegoManager : MonoBehaviour
 
     void Confirmar()
     {
-        SonidoBotonesGlobal.ReproducirClick();
         if (seleccion == 0)
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         else
@@ -193,7 +189,6 @@ public class MinijuegoManager : MonoBehaviour
         finIcono.sprite = icono;
         finIcono.enabled = icono != null;
         avisoObjeto.SetActive(false);
-        FuenteDialogos.AplicarEnPanel(panelFin);
         panelFin.SetActive(true);
         menuDesde = Time.time;
         Seleccionar(0);
