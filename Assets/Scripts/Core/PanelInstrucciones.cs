@@ -183,6 +183,16 @@ public class PanelInstrucciones : MonoBehaviour
 
         bool ultima = indice == paginas.Length - 1;
 
+        if (botonContinuar != null)
+        {
+            TMP_Text etiquetaContinuar = botonContinuar.GetComponentInChildren<TMP_Text>(true);
+            if (etiquetaContinuar != null)
+            {
+                etiquetaContinuar.text = ultima ? "CONTINUAR" : "SALTAR INSTRUCCIONES";
+                etiquetaContinuar.fontSizeMax = ultima ? 8f : 6f;
+            }
+        }
+
         if (botonAnterior)  botonAnterior.gameObject.SetActive(indice > 0);
         if (botonSiguiente) botonSiguiente.gameObject.SetActive(!ultima);
         if (botonContinuar) botonContinuar.gameObject.SetActive(!soloContinuarEnUltimaPagina || ultima);

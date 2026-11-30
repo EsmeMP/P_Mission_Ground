@@ -7,6 +7,7 @@ public class ContadorMedallas : MonoBehaviour
     public static ContadorMedallas Instancia;
     public static int total;
     static bool transicionIniciada;
+    static bool mensajePlantaAltaPendiente;
     public int medallasTotales = 4;
     [Header("Al completar Planta Baja")]
     public string escenaAlCompletar = "Intro";
@@ -18,6 +19,7 @@ public class ContadorMedallas : MonoBehaviour
     {
         total = 0;
         transicionIniciada = false;
+        mensajePlantaAltaPendiente = false;
     }
 
     void Awake()
@@ -40,8 +42,16 @@ public class ContadorMedallas : MonoBehaviour
         if (!transicionIniciada && total >= Instancia.medallasTotales)
         {
             transicionIniciada = true;
+            mensajePlantaAltaPendiente = true;
             SceneManager.LoadScene(Instancia.escenaAlCompletar);
         }
+    }
+
+    public static bool ConsumirMensajePlantaAlta()
+    {
+        if (!mensajePlantaAltaPendiente) return false;
+        mensajePlantaAltaPendiente = false;
+        return true;
     }
 
     void Actualizar()

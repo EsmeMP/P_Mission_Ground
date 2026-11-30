@@ -13,9 +13,14 @@ using TMPro;
 public class NavegadorBotonesPanel : MonoBehaviour
 {
     static readonly Color ColorSeleccionado = new Color(1f, 0.90f, 0.25f, 1f);
+    static readonly Color ColorSeleccionDialogo = new Color(1f, 0.92f, 0.2f, 1f);
+    static readonly Color FondoSeleccionadoDialogo = new Color(1f, 1f, 1f, 0.18f);
+    static readonly Color FondoNormalDialogo = new Color(1f, 1f, 1f, 0f);
 
     readonly List<Button> botones = new List<Button>();
     readonly List<Vector3> escalasBase = new List<Vector3>();
+    readonly List<Image> imagenesBotones = new List<Image>();
+    readonly List<Color> coloresImagenBase = new List<Color>();
     readonly List<TMP_Text> textosTMP = new List<TMP_Text>();
     readonly List<Color> coloresTMPBase = new List<Color>();
     readonly List<Text> textosLegacy = new List<Text>();
@@ -23,15 +28,22 @@ public class NavegadorBotonesPanel : MonoBehaviour
 
     int seleccion;
     float habilitadoDesde;
+    bool estiloEleccionDialogo;
 
     /// <summary>
     /// Agrega (si hace falta) y refresca el navegador de botones en el panel indicado.
     /// </summary>
     public static void Activar(GameObject panel)
     {
+        Activar(panel, false);
+    }
+
+    public static void Activar(GameObject panel, bool estiloEleccionDialogo)
+    {
         if (panel == null) return;
         NavegadorBotonesPanel nav = panel.GetComponent<NavegadorBotonesPanel>();
         if (nav == null) nav = panel.AddComponent<NavegadorBotonesPanel>();
+        nav.estiloEleccionDialogo = estiloEleccionDialogo;
         nav.RefrescarBotones();
     }
 
@@ -51,6 +63,8 @@ public class NavegadorBotonesPanel : MonoBehaviour
 
         botones.Clear();
         escalasBase.Clear();
+        imagenesBotones.Clear();
+        coloresImagenBase.Clear();
         textosTMP.Clear();
         coloresTMPBase.Clear();
         textosLegacy.Clear();
@@ -64,6 +78,10 @@ public class NavegadorBotonesPanel : MonoBehaviour
 
             botones.Add(b);
             escalasBase.Add(b.transform.localScale);
+
+            Image imagen = b.targetGraphic as Image;
+            imagenesBotones.Add(imagen);
+            coloresImagenBase.Add(imagen != null ? imagen.color : Color.white);
 
             TMP_Text tmp = b.GetComponentInChildren<TMP_Text>(true);
             textosTMP.Add(tmp);
@@ -88,6 +106,7 @@ public class NavegadorBotonesPanel : MonoBehaviour
         for (int i = 0; i < botones.Count; i++)
         {
             if (botones[i] != null) botones[i].transform.localScale = escalasBase[i];
+            if (imagenesBotones[i] != null) imagenesBotones[i].color = coloresImagenBase[i];
             if (textosTMP[i] != null) textosTMP[i].color = coloresTMPBase[i];
             if (textosLegacy[i] != null) textosLegacy[i].color = coloresLegacyBase[i];
         }
@@ -98,8 +117,12 @@ public class NavegadorBotonesPanel : MonoBehaviour
         for (int i = 0; i < botones.Count; i++)
         {
             bool sel = (i == seleccion);
+            if (estiloEleccionDialogo && imagenesBotones[i] != null)
+                imagenesBotones[i].color = sel ? FondoSeleccionadoDialogo : FondoNormalDialogo;
             if (textosTMP[i] != null)
-                textosTMP[i].color = sel ? ColorSeleccionado : coloresTMPBase[i];
+                textosTMP[i].color = sel
+                    ? (estiloEleccionDialogo ? ColorSeleccionDialogo : ColorSeleccionado)
+                    : coloresTMPBase[i];
             if (textosLegacy[i] != null)
                 textosLegacy[i].color = sel ? ColorSeleccionado : coloresLegacyBase[i];
         }
@@ -174,7 +197,7 @@ public class NavegadorBotonesPanel : MonoBehaviour
         for (int i = 0; i < botones.Count; i++)
         {
             if (botones[i] == null) continue;
-            float mult = (i == seleccion) ? 1.10f : 1f;
+            float mult = (i == seleccion) ? (estiloEleccionDialogo ? 1.12f : 1.10f) : 1f;
             botones[i].transform.localScale = Vector3.Lerp(
                 botones[i].transform.localScale,
                 escalasBase[i] * mult,

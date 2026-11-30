@@ -54315,8 +54315,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1572510199}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.08, y: 0.3}
-  m_AnchorMax: {x: 0.92, y: 0.48}
+  m_AnchorMin: {x: 0.04, y: 0.29}
+  m_AnchorMax: {x: 0.96, y: 0.53}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -54367,12 +54367,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 9
+  m_fontSize: 7
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 5
-  m_fontSizeMax: 9
+  m_fontSizeMax: 7
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -57585,7 +57585,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 24
-      m_TileSpriteIndex: 36
+      m_TileSpriteIndex: 38
       m_TileMatrixIndex: 2
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -57605,7 +57605,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 25
-      m_TileSpriteIndex: 32
+      m_TileSpriteIndex: 36
       m_TileMatrixIndex: 2
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -58065,7 +58065,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 18
-      m_TileSpriteIndex: 26
+      m_TileSpriteIndex: 32
       m_TileMatrixIndex: 1
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -67284,8 +67284,8 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 1
-    m_Data: {fileID: -7957860278205064560, guid: 0dc724e2c002841a3a07df137196c04a, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 3
     m_Data: {fileID: 438884068, guid: d894880f1811ccd16ad511d38e5a1712, type: 3}
   - m_RefCount: 20
@@ -67297,7 +67297,7 @@ Tilemap:
   - m_RefCount: 10
     m_Data: {fileID: 507855498, guid: 2f7c430141154519599d4ee33a75e2be, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -802013875, guid: d894880f1811ccd16ad511d38e5a1712, type: 3}
+    m_Data: {fileID: -7957860278205064560, guid: 0dc724e2c002841a3a07df137196c04a, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -707648677, guid: d894880f1811ccd16ad511d38e5a1712, type: 3}
   - m_RefCount: 3
@@ -67305,11 +67305,11 @@ Tilemap:
   - m_RefCount: 3
     m_Data: {fileID: 1827714837, guid: d894880f1811ccd16ad511d38e5a1712, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 1641897430, guid: d894880f1811ccd16ad511d38e5a1712, type: 3}
+    m_Data: {fileID: -802013875, guid: d894880f1811ccd16ad511d38e5a1712, type: 3}
   - m_RefCount: 6
     m_Data: {fileID: 1965661922, guid: d894880f1811ccd16ad511d38e5a1712, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 1641897430, guid: d894880f1811ccd16ad511d38e5a1712, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 1245
     m_Data:
@@ -70841,8 +70841,8 @@ RectTransform:
   - {fileID: 842539012}
   m_Father: {fileID: 1572510199}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.35, y: 0.17}
-  m_AnchorMax: {x: 0.65, y: 0.28}
+  m_AnchorMin: {x: 0.24, y: 0.17}
+  m_AnchorMax: {x: 0.76, y: 0.28}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -74658,7 +74658,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1, g: 0.1, b: 0.1, a: 0.8627451}
+  m_Color: {r: 0.1, g: 0.1, b: 0.1, a: 0.68}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -75181,6 +75181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffe89271b6c3810b8931c8876e03bdec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GestorAvisoInteraccion
+  mensajeAviso: Presiona la tecla E para interactuar
   velocidadRebote: 6
   alturaRebote: 0.15
   offsetSobreObjeto: {x: 0, y: 1.2, z: 0}
@@ -75340,7 +75341,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Continuar
+  m_text: SALTAR INSTRUCCIONES
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
   m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
@@ -75370,9 +75371,9 @@ MonoBehaviour:
   m_fontSize: 10
   m_fontSizeBase: 10
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 8
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -77095,8 +77096,8 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 320, y: 180}
-  m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_ScreenMatchMode: 1
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -77145,6 +77146,10 @@ MonoBehaviour:
   - titulo: "C\xD3MO MOVERTE"
     texto: "Usa las teclas W, A, S, D o las flechas para caminar por el sal\xF3n."
     imagen: {fileID: -1991709248994679457, guid: 46df1345aa3fee8fc8ec10151e9d3443, type: 3}
+  - titulo: "MEN\xDA DE PAUSA"
+    texto: "Presiona ESPACIO o ESC para abrir el men\xFA de pausa. Elige CONTINUAR
+      para volver al juego."
+    imagen: {fileID: -7845620193847562011, guid: aece633d90074861b27f45e60caae4e9, type: 3}
   - titulo: CORRER
     texto: "Mant\xE9n presionada la tecla SHIFT mientras caminas para correr m\xE1s
       r\xE1pido."
@@ -77157,6 +77162,11 @@ MonoBehaviour:
     texto: Explora por el mapa, busca a los profesores, conversa con cada uno y cumple
       sus minijuegos.
     imagen: {fileID: -4349145241797815001, guid: d0b0abf806131fd65a350fa3723396b7, type: 3}
+  - titulo: AVANZAR DE PLANTA
+    texto: "Primero completa los 4 minijuegos de la planta baja y re\xFAne las 4
+      medallas. Con ellas podr\xE1s subir a la planta alta, superar otros 4 minijuegos
+      y derrotar al hacker."
+    imagen: {fileID: 0}
   - titulo: MEDALLAS
     texto: "Al completar un minijuego ganas una medalla. \xA1Cons\xEDguelas todas!"
     imagen: {fileID: -4598465718826653346, guid: a28276fdad41c508d8658074fe374d8e, type: 3}
@@ -77735,7 +77745,7 @@ MonoBehaviour:
   m_PixelSnapping: 0
   m_CropFrameX: 0
   m_CropFrameY: 0
-  m_StretchFill: 0
+  m_StretchFill: 1
 --- !u!114 &1451599205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121523,10 +121533,10 @@ RectTransform:
   - {fileID: 646750272}
   m_Father: {fileID: 1852015300}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.15, y: 0.15}
-  m_AnchorMax: {x: 0.85, y: 0.85}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 210, y: 118}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1572510200
 MonoBehaviour:

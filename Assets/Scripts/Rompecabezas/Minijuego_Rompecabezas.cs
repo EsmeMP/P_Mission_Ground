@@ -162,7 +162,7 @@ public class RompecabezasManager : MonoBehaviour
         var scaler = cgo.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
-        scaler.matchWidthOrHeight = 0.5f;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
         // Fondo animado (cielo, estrellas, luna, nubes, colinas, luciernagas, estrella fugaz)
         ConstruirFondo(cgo.transform);

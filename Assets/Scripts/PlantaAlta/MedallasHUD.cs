@@ -228,8 +228,7 @@ public class MedallasHUD : MonoBehaviour
         CanvasScaler cs = cgo.GetComponent<CanvasScaler>();
         cs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         cs.referenceResolution = new Vector2(1920f, 1080f);
-        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        cs.matchWidthOrHeight = 0.5f;
+        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         canvasRT = cgo.GetComponent<RectTransform>();
 
         // Las 4 medallas a color, encimadas, arriba a la izquierda.

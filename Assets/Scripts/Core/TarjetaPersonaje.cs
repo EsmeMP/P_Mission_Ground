@@ -23,7 +23,7 @@ public class TarjetaPersonaje : MonoBehaviour, IPointerEnterHandler, IPointerExi
 
     void Update()
     {
-        if (!encima || framesCaminar == null || framesCaminar.Length == 0) return;
+        if (!encima || retrato == null || framesCaminar == null || framesCaminar.Length == 0) return;
 
         tiempo += Time.unscaledDeltaTime * fps;
         int indice = (int)tiempo % framesCaminar.Length;

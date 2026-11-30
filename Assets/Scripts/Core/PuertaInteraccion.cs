@@ -115,10 +115,97 @@ public class PuertaInteraccion : MonoBehaviour
                 textoOriginalBotonNo = labelBotonNo.text;
         }
 
+        if (panelConfirmacion != null && SceneManager.GetActiveScene().name == "Salones")
+            AplicarEstiloEleccionPlantaAlta();
+
         if (botonSi != null)
             botonSi.onClick.AddListener(ConfirmarCambio);
         if (botonNo != null)
             botonNo.onClick.AddListener(CerrarPanel);
+    }
+
+    // Copia la composición de PanelEleccion de Planta Alta, escalada a la
+    // referencia 320x180 de Salones, y deja la pregunta en la franja inferior.
+    void AplicarEstiloEleccionPlantaAlta()
+    {
+        RectTransform panelRT = panelConfirmacion.GetComponent<RectTransform>();
+        if (panelRT == null) return;
+
+        Canvas canvas = panelConfirmacion.GetComponentInParent<Canvas>();
+        CanvasScaler scaler = canvas != null ? canvas.GetComponent<CanvasScaler>() : null;
+        Vector2 referencia = scaler != null ? scaler.referenceResolution : new Vector2(320f, 180f);
+        float escalaX = referencia.x / 1920f;
+        float escalaY = referencia.y / 1080f;
+
+        Transform opcionesExistentes = panelConfirmacion.transform.Find("PanelOpcionesPlantaAlta");
+        RectTransform opcionesRT;
+        if (opcionesExistentes != null)
+        {
+            opcionesRT = opcionesExistentes.GetComponent<RectTransform>();
+        }
+        else
+        {
+            GameObject opciones = new GameObject("PanelOpcionesPlantaAlta",
+                typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            opciones.transform.SetParent(panelConfirmacion.transform, false);
+            opciones.transform.SetAsFirstSibling();
+            opcionesRT = opciones.GetComponent<RectTransform>();
+            Image fondoOpciones = opciones.GetComponent<Image>();
+            Image fondoDialogo = panelConfirmacion.GetComponent<Image>();
+            fondoOpciones.sprite = fondoDialogo != null ? fondoDialogo.sprite : null;
+            if (fondoOpciones.sprite == null)
+            {
+                Image imagenBoton = botonSi != null ? botonSi.targetGraphic as Image : null;
+                if (imagenBoton != null) fondoOpciones.sprite = imagenBoton.sprite;
+            }
+            fondoOpciones.type = Image.Type.Sliced;
+            fondoOpciones.color = new Color(0f, 0f, 0f, 0.5882353f);
+            fondoOpciones.raycastTarget = false;
+        }
+
+        opcionesRT.anchorMin = opcionesRT.anchorMax = opcionesRT.pivot = new Vector2(1f, 0f);
+        opcionesRT.anchoredPosition = new Vector2(-11f * escalaX, 225f * escalaY);
+        opcionesRT.sizeDelta = new Vector2(340f * escalaX, 94.624f * escalaY);
+
+        PrepararBotonEleccion(botonSi, opcionesRT, 0f, 0.5f);
+        PrepararBotonEleccion(botonNo, opcionesRT, 0.5f, 1f);
+
+        TMP_Text labelSi = botonSi != null ? botonSi.GetComponentInChildren<TMP_Text>(true) : null;
+        if (labelSi != null) labelSi.text = "Si";
+        if (labelBotonNo != null) labelBotonNo.text = "No";
+    }
+
+    static void PrepararBotonEleccion(Button boton, RectTransform opciones, float minX, float maxX)
+    {
+        if (boton == null || opciones == null) return;
+
+        RectTransform rt = boton.GetComponent<RectTransform>();
+        if (rt == null) return;
+        rt.SetParent(opciones, false);
+        rt.anchorMin = new Vector2(minX, 0f);
+        rt.anchorMax = new Vector2(maxX, 1f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        rt.localScale = Vector3.one;
+
+        boton.transition = Selectable.Transition.None;
+        Navigation navegacion = new Navigation { mode = Navigation.Mode.None };
+        boton.navigation = navegacion;
+
+        Image imagen = boton.targetGraphic as Image;
+        if (imagen != null) imagen.color = new Color(0f, 0f, 0f, 0.47058824f);
+
+        TMP_Text texto = boton.GetComponentInChildren<TMP_Text>(true);
+        if (texto != null)
+        {
+            TMP_FontAsset fuente = Resources.Load<TMP_FontAsset>("Fonts & Materials/Electronic Highway Sign SDF");
+            if (fuente != null) texto.font = fuente;
+            texto.fontSize = 6f; // 36 px como en Planta Alta, adaptado al canvas 320x180 de Salones.
+            texto.color = Color.white;
+            texto.fontStyle = FontStyles.Normal;
+            texto.alignment = TextAlignmentOptions.Center;
+        }
     }
 
     void Update()
@@ -202,9 +289,9 @@ public class PuertaInteraccion : MonoBehaviour
 
         if (panelConfirmacion != null)
         {
-            FuenteDialogos.AplicarEnPanel(panelConfirmacion);
+            FuenteDialogos.Aplicar(textoPregunta);
             panelConfirmacion.SetActive(true);
-            NavegadorBotonesPanel.Activar(panelConfirmacion);
+            NavegadorBotonesPanel.Activar(panelConfirmacion, true);
         }
     }
 

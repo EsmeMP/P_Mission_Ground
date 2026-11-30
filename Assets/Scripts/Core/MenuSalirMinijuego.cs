@@ -380,7 +380,7 @@ public class MenuSalirMinijuego : MonoBehaviour
         CanvasScaler cs = cgo.GetComponent<CanvasScaler>();
         cs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         cs.referenceResolution = new Vector2(1920f, 1080f);
-        cs.matchWidthOrHeight = 0.5f;
+        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
         // --- Botón de pausa "II" arriba a la derecha ---
         botonPausaGO = Hijo("BotonPausaMinijuego", cgo.transform, typeof(Image));

@@ -149,8 +149,7 @@ public class MenuFinal : MonoBehaviour
         CanvasScaler cs = cgo.GetComponent<CanvasScaler>();
         cs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         cs.referenceResolution = new Vector2(1920f, 1080f);
-        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        cs.matchWidthOrHeight = 0.5f;
+        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
         // Velo oscuro (también bloquea los clics hacia el minijuego que quedó debajo)
         GameObject fgo = new GameObject("Velo", typeof(RectTransform), typeof(Image));

@@ -236,11 +236,14 @@ public class EthernetMinigame : MonoBehaviour
 
         // Escenario de 1920x1080 que se escala para caber en cualquier ventana
         stage = PixelUI.MakeRect("Escenario", canvasRT);
-        stage.sizeDelta = new Vector2(1920f, 1080f);
+        PixelUI.Stretch(stage);
 
         // Fondo pixel art (cuarto de servidores)
         if (spBg != null)
-            PixelUI.MakeSpriteImage("FondoPixel", stage, new Vector2(1920f, 1080f), Vector2.zero, spBg);
+        {
+            Image fondoPixel = PixelUI.MakeSpriteImage("FondoPixel", stage, Vector2.zero, Vector2.zero, spBg);
+            PixelUI.Stretch(fondoPixel.rectTransform);
+        }
 
         // Equipos: router a la izquierda, switch a la derecha
         BuildDevicePanel("ROUTER", "RT-01  GATEWAY", -PanelX, true);
@@ -651,8 +654,7 @@ public static class PixelUI
         var scaler = go.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0.5f;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         return canvas;
     }
 

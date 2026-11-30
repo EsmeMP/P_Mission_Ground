@@ -253,8 +253,7 @@ public class MinijuegoManager : MonoBehaviour
         CanvasScaler cs = cgo.GetComponent<CanvasScaler>();
         cs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         cs.referenceResolution = new Vector2(1920f, 1080f);
-        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        cs.matchWidthOrHeight = 0.5f;
+        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         raiz = cgo.transform;
 
         // Menú final: velo negro transparente sobre el juego (la barra de arriba queda encima)

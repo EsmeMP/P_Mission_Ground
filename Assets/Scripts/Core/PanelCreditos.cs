@@ -204,8 +204,7 @@ public class PanelCreditos : MonoBehaviour
         CanvasScaler cs = canvasGO.GetComponent<CanvasScaler>();
         cs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         cs.referenceResolution = new Vector2(1920f, 1080f);
-        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        cs.matchWidthOrHeight = 0.5f;
+        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         grupoRaiz = canvasGO.GetComponent<CanvasGroup>();
         Transform raiz = canvasGO.transform;
 

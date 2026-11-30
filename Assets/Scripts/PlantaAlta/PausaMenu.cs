@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using TMPro;
 
 // Pausa del juego: tecla ESC, tecla ESPACIO o botón de pausa (II) arriba a la derecha.
-// Opciones: CONTINUAR y REINICIAR (con confirmación).
+// Opciones: CONTINUAR, REINICIAR (con confirmación) y VOLVER AL MENÚ.
 // Se crea solo en cualquier escena que tenga a Leo.
 public class PausaMenu : MonoBehaviour
 {
@@ -39,11 +39,11 @@ public class PausaMenu : MonoBehaviour
     CanvasGroup panelCG;
     RectTransform botonPausaRT;
     Image botonBarra1, botonBarra2;
-    RectTransform[] botonesRT = new RectTransform[2];
-    TextMeshProUGUI[] botonesTxt = new TextMeshProUGUI[2];
+    RectTransform[] botonesRT = new RectTransform[3];
+    TextMeshProUGUI[] botonesTxt = new TextMeshProUGUI[3];
     Image[] medallasImg = new Image[4];
     TextMeshProUGUI hint;
-    string[] etiquetas = { "CONTINUAR", "REINICIAR" };
+    string[] etiquetas = { "CONTINUAR", "REINICIAR", "VOLVER AL MENÚ" };
 
     bool abierto;
     bool esPlantaBaja;
@@ -79,7 +79,10 @@ public class PausaMenu : MonoBehaviour
     static void CrearSiHaceFalta()
     {
         if (FindFirstObjectByType<PausaMenu>() != null) return;
-        if (FindFirstObjectByType<LeoController>() == null && FindFirstObjectByType<PlayerMovement>() == null) return;
+        // Salones es la escena de la planta baja. Crear el menú por escena evita
+        // que dependa de encontrar al jugador durante el orden de inicialización.
+        bool esPlantaBaja = SceneManager.GetActiveScene().name == "Salones";
+        if (!esPlantaBaja && FindFirstObjectByType<LeoController>() == null && FindFirstObjectByType<PlayerMovement>() == null) return;
         new GameObject("PausaMenu").AddComponent<PausaMenu>();
     }
 
@@ -165,10 +168,10 @@ public class PausaMenu : MonoBehaviour
 
         // El mouse solo cambia la selección cuando se mueve (para no pelear con el teclado)
         if (m != null && m.delta.ReadValue() != Vector2.zero)
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < botonesRT.Length; i++)
                 if (Sobre(botonesRT[i])) Seleccionar(i);
 
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < botonesRT.Length; i++)
             if (Clic(botonesRT[i])) { Seleccionar(i); Activar(i); return; }
 
         if (k != null && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame))
@@ -178,7 +181,7 @@ public class PausaMenu : MonoBehaviour
         }
 
         // Estilo: la opción elegida va en dorado y con flechitas; la otra, apagada
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < botonesRT.Length; i++)
         {
             bool sel = (i == seleccion);
             string txt = sel ? "> " + etiquetas[i] + " <" : etiquetas[i];
@@ -191,7 +194,7 @@ public class PausaMenu : MonoBehaviour
 
     void Seleccionar(int i)
     {
-        int nuevo = (i + 2) % 2;
+        int nuevo = (i + botonesRT.Length) % botonesRT.Length;
         if (nuevo == seleccion) return;
         seleccion = nuevo;
         CancelarConfirmacion();
@@ -201,6 +204,7 @@ public class PausaMenu : MonoBehaviour
     void Activar(int i)
     {
         if (i == 0) { Reanudar(); return; }
+        if (i == 2) { VolverAlMenu(); return; }
 
         // REINICIAR: la primera vez pide confirmación
         if (!confirmando)
@@ -309,6 +313,17 @@ public class PausaMenu : MonoBehaviour
         SceneManager.LoadScene(destino);
     }
 
+    void VolverAlMenu()
+    {
+        Click();
+        Time.timeScale = 1f;
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+        abierto = false;
+        Pausado = false;
+        SceneManager.LoadScene("MainMenu");
+    }
+
     IEnumerator SoltarBloqueo()
     {
         yield return null;
@@ -359,7 +374,7 @@ public class PausaMenu : MonoBehaviour
         CanvasScaler cs = cgo.GetComponent<CanvasScaler>();
         cs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         cs.referenceResolution = new Vector2(1920f, 1080f);
-        cs.matchWidthOrHeight = 0.5f;
+        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
         // --- Botón de pausa: dos barras gruesas "II" arriba a la derecha ---
         botonPausaGO = Hijo("BotonPausa", cgo.transform);
@@ -423,6 +438,7 @@ public class PausaMenu : MonoBehaviour
         // --- Opciones ---
         CrearOpcion(0, 58f, -135f);
         CrearOpcion(1, 54f, -230f);
+        CrearOpcion(2, 50f, -325f);
 
         // --- Ayuda abajo ---
         hint = NuevoTexto("Hint", panel.transform, 28f, new Color(1f, 1f, 1f, 0.45f));

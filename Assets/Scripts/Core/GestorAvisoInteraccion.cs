@@ -42,8 +42,7 @@ public class GestorAvisoInteraccion : MonoBehaviour
         CanvasScaler cs = canvasBannerGO.GetComponent<CanvasScaler>();
         cs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         cs.referenceResolution = new Vector2(1920f, 1080f);
-        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        cs.matchWidthOrHeight = 0f;
+        cs.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
         // Mismo diseño y posición que PanelPrompt en PlantaAlta.unity
         panelBannerGO = new GameObject("PanelPrompt", typeof(RectTransform), typeof(Image));
@@ -57,7 +56,7 @@ public class GestorAvisoInteraccion : MonoBehaviour
         prt.sizeDelta = new Vector2(0f, 80f);
 
         Image bg = panelBannerGO.GetComponent<Image>();
-        bg.color = new Color(0.21960786f, 0.21960786f, 0.21960786f, 0.27450982f);
+        bg.color = new Color(0.10f, 0.10f, 0.10f, 0.45f);
         bg.raycastTarget = false;
 
         GameObject txtGO = new GameObject("TextoPrompt", typeof(RectTransform), typeof(TextMeshProUGUI));
