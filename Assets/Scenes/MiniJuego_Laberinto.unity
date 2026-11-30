@@ -510,7 +510,7 @@ MonoBehaviour:
   paso: {fileID: 8300000, guid: 0e614d9179738f0459bf76c175f7659a, type: 3}
   estrella: {fileID: 8300000, guid: da099b01a5908304ea0e0024e1e59de7, type: 3}
   choque: {fileID: 8300000, guid: ddf71764673353f40be3f2fa7dd08dc1, type: 3}
-  volumen: 1
+  volumen: 0.3
   volumenPasos: 1
   musica: {fileID: 0}
   duracionApagado: 0.6
