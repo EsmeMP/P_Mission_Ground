@@ -150,6 +150,15 @@ public class DialogueManager : MonoBehaviour
         ShowLine();
     }
 
+    public void Previous()
+    {
+        if (IsChoosing || index <= 0) return;
+
+        Click();
+        index--;
+        ShowLine();
+    }
+
     public void Next()
     {
         if (IsChoosing) return;

@@ -363,6 +363,7 @@ public class FastTyperManager : MonoBehaviour
                 );
                 FuenteDialogos.AplicarEnPanel(panelVictoria);
                 panelVictoria.SetActive(true);
+                NavegadorBotonesPanel.Activar(panelVictoria);
             }
 
             if (imgMedallaPremio != null && panelVictoria != null)
@@ -385,6 +386,7 @@ public class FastTyperManager : MonoBehaviour
                 );
                 FuenteDialogos.AplicarEnPanel(panelDerrota);
                 panelDerrota.SetActive(true);
+                NavegadorBotonesPanel.Activar(panelDerrota);
             }
         }
     }

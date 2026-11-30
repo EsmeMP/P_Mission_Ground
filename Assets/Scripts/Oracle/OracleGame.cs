@@ -46,6 +46,7 @@ public class OracleGame : MonoBehaviour
     // ---------------- Estado ----------------
     System.Random rnd;
     Estado estado;
+    public bool EnFin => estado == Estado.Fin;
     int fase, vidas = 3, totalFase, colocadasFase;
     float tiempo, tiempoIntro, tiempoTransicion;
     List<string> poolNombres, poolPaises, poolCarreras, poolColores;
@@ -288,6 +289,8 @@ public class OracleGame : MonoBehaviour
     // ---------------- Bucle principal ----------------
     void Update()
     {
+        if (MenuSalirMinijuego.Pausado) return;
+
         float dt = Time.deltaTime;
         AjustarFondo();
         AnimarEfectos(dt);
@@ -297,7 +300,7 @@ public class OracleGame : MonoBehaviour
             tiempoIntro += dt;
             Keyboard k = Keyboard.current; Mouse m = Mouse.current;
             bool saltar = (k != null && (k.enterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame))
-                       || (m != null && m.leftButton.wasPressedThisFrame);
+                       || (m != null && m.leftButton.wasPressedThisFrame && !MenuSalirMinijuego.SobreBotonPausa);
             if (tiempoIntro > 0.4f && saltar)
             {
                 panelIntro.SetActive(false);
@@ -315,7 +318,7 @@ public class OracleGame : MonoBehaviour
                 return;
             }
             ActualizarTiempo();
-            ManejarArrastre();
+            if (!MenuSalirMinijuego.SobreBotonPausa) ManejarArrastre();
         }
         else if (estado == Estado.Transicion)
         {

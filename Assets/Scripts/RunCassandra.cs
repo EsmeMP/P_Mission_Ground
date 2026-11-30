@@ -79,11 +79,12 @@ public class RunCassandra : MonoBehaviour
         Keyboard k = Keyboard.current;
         if (k == null) return;
 
-        // Si hay un diálogo abierto, el personaje se queda quieto
-        if (DialogoNPC.Activo)
+        // Si hay un diálogo abierto, pausa o panel de instrucciones, el personaje se queda quieto
+        if (DialogoNPC.Activo || PausaMenu.Pausado || PanelInstrucciones.Abierto)
         {
             move = Vector2.zero;
             running = false;
+            if (rb != null) rb.linearVelocity = Vector2.zero;
             if (anim != null) anim.SetBool("IsMoving", false);
             return;
         }

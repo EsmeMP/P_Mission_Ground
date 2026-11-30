@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 using TMPro;
 
 /// <summary>
@@ -40,13 +42,15 @@ public class PanelInstrucciones : MonoBehaviour
     public GameObject[] ocultarMientrasAbierto;   
     // AvisoInteraccion, Minimapa, TextoMedallas
 
-    public static bool yaSeMostro;          
+    public static bool yaSeMostro;
+    public static bool Abierto { get; private set; }
     // se conserva al cambiar de escena
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Reiniciar()
     {
         yaSeMostro = false;
+        Abierto = false;
     }
 
     int indice;
@@ -75,6 +79,36 @@ public class PanelInstrucciones : MonoBehaviour
         Abrir();
     }
 
+    void Update()
+    {
+        if (!abierto) return;
+
+        Keyboard k = Keyboard.current;
+        if (k == null) return;
+
+        if (k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame)
+        {
+            if (indice > 0)
+            {
+                SonidoBotonesGlobal.ReproducirClick();
+                Anterior();
+            }
+        }
+        else if (k.rightArrowKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame)
+        {
+            if (indice < paginas.Length - 1)
+            {
+                SonidoBotonesGlobal.ReproducirClick();
+                Siguiente();
+            }
+        }
+        else if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame)
+        {
+            SonidoBotonesGlobal.ReproducirClick();
+            Cerrar();
+        }
+    }
+
     /// <summary>Se puede llamar desde otros scripts o desde un boton de ayuda.</summary>
     public void Abrir()
     {
@@ -82,6 +116,7 @@ public class PanelInstrucciones : MonoBehaviour
 
         indice = 0;
         abierto = true;
+        Abierto = true;
 
         if (pausarJuego)
         {
@@ -110,6 +145,7 @@ public class PanelInstrucciones : MonoBehaviour
     {
         if (!abierto) return;
         abierto = false;
+        Abierto = false;
 
         panel.SetActive(false);
 
@@ -131,6 +167,9 @@ public class PanelInstrucciones : MonoBehaviour
 
     void Refrescar()
     {
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
+
         Pagina p = paginas[indice];
 
         if (textoTitulo) textoTitulo.text = p.titulo;
@@ -152,6 +191,10 @@ public class PanelInstrucciones : MonoBehaviour
     // Seguridad: si cambia de escena con el panel abierto, no deja el juego pausado.
     void OnDestroy()
     {
-        if (abierto && pausarJuego) Time.timeScale = 1f;
+        if (abierto)
+        {
+            Abierto = false;
+            if (pausarJuego) Time.timeScale = 1f;
+        }
     }
 }

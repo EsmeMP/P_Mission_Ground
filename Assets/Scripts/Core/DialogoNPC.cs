@@ -48,11 +48,15 @@ public class DialogoNPC : MonoBehaviour
 
     void Update()
     {
+        if (PausaMenu.Pausado) return;
+
         var k = Keyboard.current;
         if (k == null) return;
 
         bool interactuar = k.eKey.wasPressedThisFrame || k.leftCtrlKey.wasPressedThisFrame;
-        bool avanzar = interactuar || k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame;
+        bool avanzar = interactuar || k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame
+                    || k.numpadEnterKey.wasPressedThisFrame || k.rightArrowKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame;
+        bool retroceder = k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame;
 
         if (!Activo)
         {
@@ -73,9 +77,12 @@ public class DialogoNPC : MonoBehaviour
             if (cerca && interactuar)
                 Abrir();
         }
-        else if (miDialogo && avanzar) // CAMBIO 2: solo avanza el que abrió
+        else if (miDialogo) // CAMBIO 2: solo navega el que abrió
         {
-            Siguiente();
+            if (retroceder && indice > 0)
+                Anterior();
+            else if (avanzar)
+                Siguiente();
         }
     }
 
@@ -84,14 +91,24 @@ public class DialogoNPC : MonoBehaviour
         Activo = true;
         miDialogo = true; // CAMBIO 3
         indice = 0;
+        SonidoBotonesGlobal.ReproducirClick();
         GestorAvisoInteraccion.OcultarSiEs(transform);
         if (aviso != null) aviso.SetActive(false);
         cajaDialogo.SetActive(true);
         textoDialogo.text = lineas[indice];
     }
 
+    void Anterior()
+    {
+        if (indice <= 0) return;
+        indice--;
+        SonidoBotonesGlobal.ReproducirClick();
+        textoDialogo.text = lineas[indice];
+    }
+
     void Siguiente()
     {
+        SonidoBotonesGlobal.ReproducirClick();
         indice++;
         if (indice >= lineas.Length)
             Cerrar();

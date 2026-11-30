@@ -32,7 +32,7 @@ public class RobotController : MonoBehaviour
     void Update()
     {
         Keyboard k = Keyboard.current;
-        if (k == null || manager == null || !manager.Jugando)
+        if (k == null || manager == null || !manager.Jugando || MenuSalirMinijuego.Pausado)
         {
             direccion = Vector2.zero;
             return;

@@ -118,6 +118,7 @@ public class RompecabezasManager : MonoBehaviour
 
     void Update()
     {
+        if (MenuSalirMinijuego.Pausado) return;
         AnimarFondo();
         AnimarTitulo();
         if (!jugando) return;

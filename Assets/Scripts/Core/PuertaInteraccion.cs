@@ -204,6 +204,7 @@ public class PuertaInteraccion : MonoBehaviour
         {
             FuenteDialogos.AplicarEnPanel(panelConfirmacion);
             panelConfirmacion.SetActive(true);
+            NavegadorBotonesPanel.Activar(panelConfirmacion);
         }
     }
 

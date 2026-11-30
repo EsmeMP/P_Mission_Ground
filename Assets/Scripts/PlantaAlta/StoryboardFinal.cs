@@ -79,7 +79,25 @@ public class StoryboardFinal : MonoBehaviour
         if (ocupado) return;
 
         Keyboard k = Keyboard.current;
-        if (k != null && k.eKey.wasPressedThisFrame) Siguiente();
+        if (k != null)
+        {
+            if (k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame)
+                Anterior();
+            else if (k.rightArrowKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame
+                  || k.eKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame
+                  || k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame)
+                Siguiente();
+            else if (k.escapeKey.wasPressedThisFrame)
+                Saltar();
+        }
+    }
+
+    void Anterior()
+    {
+        if (ocupado || indice <= 0) return;
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+        Click();
+        StartCoroutine(Transicion(indice - 1));
     }
 
     void Siguiente()
@@ -88,6 +106,14 @@ public class StoryboardFinal : MonoBehaviour
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         Click();
         StartCoroutine(Transicion(indice + 1));
+    }
+
+    void Saltar()
+    {
+        if (ocupado) return;
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+        Click();
+        StartCoroutine(Transicion(total));
     }
 
     IEnumerator Inicio()

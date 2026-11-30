@@ -2466,10 +2466,10 @@ MonoBehaviour:
   subtitulo: "P: MISSION  \xB7  RECORRIDO VIRTUAL"
   encabezadoEquipo: DESARROLLADO POR
   integrantes:
-  - "Esmeralda Mu\xF1oz Padilla"
   - "Kevin Arroyo L\xF3pez"
-  - Maria Evelyn Sebastian Silverio
   - "Guadalupe Ver\xF3nica Gonzalez L\xF3pez"
+  - "Esmeralda Mu\xF1oz Padilla"
+  - Maria Evelyn Sebastian Silverio
   hechoCon: "HECHO CON UNITY  \xB7  2026"
   despedida: "\xA1GRACIAS POR JUGAR!"
   textoBoton: VOLVER
@@ -2480,6 +2480,8 @@ MonoBehaviour:
   - {fileID: 8255838281845079565, guid: e98e4cefa0dc7894f8adc6fbddd44ed2, type: 3}
   - {fileID: -7685635775291373903, guid: ad770cb09e020d54e9dbe2afb2f5861d, type: 3}
   bordeEnTitulo: 1
+  oscuridadFondo: 0.93
+  ocultarMientrasAbierto: []
   sonidoClick: {fileID: 0}
 --- !u!1 &1898432051
 GameObject:
