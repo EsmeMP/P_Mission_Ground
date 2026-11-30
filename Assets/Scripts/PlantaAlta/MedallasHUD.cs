@@ -262,6 +262,10 @@ public class MedallasHUD : MonoBehaviour
         GameObject tgo = new GameObject("Contador", typeof(RectTransform));
         tgo.transform.SetParent(cgo.transform, false);
         TextMeshProUGUI txt = tgo.AddComponent<TextMeshProUGUI>();
+        TMP_FontAsset fuenteContador = fuente != null
+            ? fuente
+            : Resources.Load<TMP_FontAsset>("Fonts & Materials/Electronic Highway Sign SDF");
+        if (fuenteContador != null) txt.font = fuenteContador;
         txt.fontSize = TamanoTexto;
         txt.color = Dorado;
         txt.alignment = TextAlignmentOptions.MidlineLeft;
@@ -269,7 +273,6 @@ public class MedallasHUD : MonoBehaviour
         txt.fontStyle = FontStyles.Bold;
         txt.outlineWidth = 0.18f;
         txt.outlineColor = new Color32(255, 255, 255, 255);
-        if (fuente != null) txt.font = fuente;
         RectTransform trt = txt.rectTransform;
         trt.anchorMin = trt.anchorMax = new Vector2(0f, 1f);
         trt.pivot = new Vector2(0f, 0.5f);
