@@ -46,6 +46,7 @@ public class PausaMenu : MonoBehaviour
     string[] etiquetas = { "CONTINUAR", "REINICIAR" };
 
     bool abierto;
+    bool esPlantaBaja;
     int seleccion;
     bool confirmando;
     float fade;
@@ -78,12 +79,13 @@ public class PausaMenu : MonoBehaviour
     static void CrearSiHaceFalta()
     {
         if (FindFirstObjectByType<PausaMenu>() != null) return;
-        if (FindFirstObjectByType<LeoController>() == null) return;
+        if (FindFirstObjectByType<LeoController>() == null && FindFirstObjectByType<PlayerMovement>() == null) return;
         new GameObject("PausaMenu").AddComponent<PausaMenu>();
     }
 
     void Start()
     {
+        esPlantaBaja = FindFirstObjectByType<LeoController>() == null;
         Construir();
         panel.SetActive(false);
     }
@@ -107,6 +109,8 @@ public class PausaMenu : MonoBehaviour
         if (Pausado) return false;
         if (StoryboardFinal.Activo) return false;
         if (DialogueManager.Instance != null && DialogueManager.Instance.IsActive) return false;
+        if (DialogoNPC.Activo) return false;
+        if (PanelInstrucciones.Abierto) return false;
         if (Time.timeScale == 0f) return false; // otra cosa ya congeló el juego
         return true;
     }
@@ -118,7 +122,7 @@ public class PausaMenu : MonoBehaviour
 
         // Si hace un instante había un diálogo abierto, esa misma tecla pudo haberlo
         // cerrado: no la usamos para pausar.
-        bool dialogoAhora = DialogueManager.Instance != null && DialogueManager.Instance.IsActive;
+        bool dialogoAhora = (DialogueManager.Instance != null && DialogueManager.Instance.IsActive) || DialogoNPC.Activo;
         bool recienDialogo = dialogoPrevio;
         dialogoPrevio = dialogoAhora;
 
@@ -151,8 +155,12 @@ public class PausaMenu : MonoBehaviour
 
         if (k != null)
         {
-            if (k.upArrowKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame) Seleccionar(seleccion - 1);
-            if (k.downArrowKey.wasPressedThisFrame || k.sKey.wasPressedThisFrame) Seleccionar(seleccion + 1);
+            if (k.upArrowKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame
+             || k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame)
+                Seleccionar(seleccion - 1);
+            if (k.downArrowKey.wasPressedThisFrame || k.sKey.wasPressedThisFrame
+             || k.rightArrowKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame)
+                Seleccionar(seleccion + 1);
         }
 
         // El mouse solo cambia la selección cuando se mueve (para no pelear con el teclado)
@@ -215,6 +223,19 @@ public class PausaMenu : MonoBehaviour
 
     void ActualizarMedallas()
     {
+        if (esPlantaBaja)
+        {
+            bool[] ganadas = {
+                GitCatchManager.MedallaGanada,
+                MemoryMatchManager.MedallaGanada,
+                FastTyperManager.MedallaGanada,
+                Puntaje.MedallaGanada
+            };
+            for (int i = 0; i < medallasImg.Length; i++)
+                medallasImg[i].color = ganadas[i] ? Color.white : MedallaApagada;
+            return;
+        }
+
         for (int i = 0; i < medallasImg.Length; i++)
             medallasImg[i].color = Medallas.Tiene(Medallas.Todas[i]) ? Color.white : MedallaApagada;
     }
@@ -262,7 +283,18 @@ public class PausaMenu : MonoBehaviour
     void Reiniciar()
     {
         Click();
-        Medallas.Reiniciar();
+        if (esPlantaBaja)
+        {
+            GitCatchManager.MedallaGanada = false;
+            MemoryMatchManager.MedallaGanada = false;
+            FastTyperManager.MedallaGanada = false;
+            Puntaje.MedallaGanada = false;
+            MedallaSalon.Reiniciar();
+        }
+        else
+        {
+            Medallas.Reiniciar();
+        }
 
         // Dejamos todo normal antes de cambiar de escena
         Time.timeScale = 1f;
@@ -315,7 +347,7 @@ public class PausaMenu : MonoBehaviour
     {
         if (fuente == null)
         {
-            MedallasHUD hud = FindObjectOfType<MedallasHUD>();
+            MedallasHUD hud = FindFirstObjectByType<MedallasHUD>();
             if (hud != null) fuente = hud.fuente;
         }
 
@@ -366,11 +398,22 @@ public class PausaMenu : MonoBehaviour
         linea.GetComponent<Image>().color = Oro;
 
         // --- Las 4 medallas (a color las ganadas, apagadas las que faltan) ---
+        Sprite[] spritesPlantaBaja = null;
+        if (esPlantaBaja)
+        {
+            MedallaSalon ms = FindFirstObjectByType<MedallaSalon>(FindObjectsInactive.Include);
+            if (ms != null)
+                spritesPlantaBaja = new Sprite[] { ms.medallaDiana, ms.medallaRuth, ms.medallaPaco, ms.medallaSonia };
+        }
+
         for (int i = 0; i < 4; i++)
         {
             GameObject mg = Hijo("Medalla" + i, panel.transform, typeof(Image));
             Image mi = mg.GetComponent<Image>();
-            mi.sprite = Medallas.SpriteDe(Medallas.Todas[i]);
+            Sprite sp = (spritesPlantaBaja != null && spritesPlantaBaja[i] != null)
+                ? spritesPlantaBaja[i]
+                : Medallas.SpriteDe(Medallas.Todas[i]);
+            mi.sprite = sp;
             mi.preserveAspect = true;
             mi.raycastTarget = false;
             Centrar(mg.GetComponent<RectTransform>(), new Vector2((i - 1.5f) * 150f, 20f), new Vector2(99f, 160f));

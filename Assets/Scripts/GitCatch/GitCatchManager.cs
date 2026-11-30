@@ -87,6 +87,7 @@ public class GitCatchManager : MonoBehaviour
         {
             FuenteDialogos.AplicarEnPanel(panelGameOver);
             panelGameOver.SetActive(true);
+            NavegadorBotonesPanel.Activar(panelGameOver);
         }
 
         Time.timeScale = 0f;

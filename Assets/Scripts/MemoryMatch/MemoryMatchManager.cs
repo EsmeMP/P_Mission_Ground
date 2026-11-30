@@ -102,7 +102,7 @@ public class MemoryMatchManager : MonoBehaviour
 
     void Update()
     {
-        if (!juegoActivo || juegoPausado) return;
+        if (!juegoActivo || juegoPausado || MenuSalirMinijuego.Pausado) return;
 
         if (tiempoRestante > 0)
         {
@@ -219,7 +219,7 @@ public class MemoryMatchManager : MonoBehaviour
 
     public bool CanClickCards()
     {
-        return juegoActivo && !juegoPausado && !esperandoComparacion;
+        return juegoActivo && !juegoPausado && !esperandoComparacion && !MenuSalirMinijuego.Pausado && !MenuSalirMinijuego.SobreBotonPausa;
     }
 
     public void CartaSeleccionada(CardController carta)
@@ -342,6 +342,7 @@ public class MemoryMatchManager : MonoBehaviour
         {
             FuenteDialogos.AplicarEnPanel(panelGameOver);
             panelGameOver.SetActive(true);
+            NavegadorBotonesPanel.Activar(panelGameOver);
         }
     }
 

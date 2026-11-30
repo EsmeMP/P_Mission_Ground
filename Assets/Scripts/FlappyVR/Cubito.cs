@@ -41,7 +41,7 @@ public class Cubito : MonoBehaviour
 
     void Update()
     {
-        if (yaPerdio || Time.timeScale == 0f) return;
+        if (yaPerdio || Time.timeScale == 0f || MenuSalirMinijuego.Pausado || MenuSalirMinijuego.SobreBotonPausa) return;
 
         bool toco =
             (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) ||

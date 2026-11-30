@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class ControladorStoryboard : MonoBehaviour
@@ -19,6 +21,7 @@ public class ControladorStoryboard : MonoBehaviour
     public string escenaSiguiente = "Salones";
 
     int indice = 0;
+    bool terminado = false;
 
     void Start()
     {
@@ -57,8 +60,53 @@ public class ControladorStoryboard : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        if (terminado) return;
+
+        Keyboard k = Keyboard.current;
+        if (k == null) return;
+
+        if (k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame)
+        {
+            if (indice > 0)
+            {
+                if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+                SonidoBotonesGlobal.ReproducirClick();
+                Anterior();
+            }
+        }
+        else if (k.rightArrowKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame)
+        {
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            SonidoBotonesGlobal.ReproducirClick();
+            Siguiente();
+        }
+        else if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame || k.escapeKey.wasPressedThisFrame)
+        {
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            SonidoBotonesGlobal.ReproducirClick();
+            Saltar();
+        }
+    }
+
+    public void Anterior()
+    {
+        if (terminado || indice <= 0) return;
+
+        indice--;
+        if (imagenHistoria != null && indice < paginas.Length)
+        {
+            imagenHistoria.sprite = paginas[indice];
+        }
+
+        ReproducirAudioActual();
+    }
+
     public void Siguiente()
     {
+        if (terminado) return;
+
         indice++;
         if (indice >= paginas.Length)
         {
@@ -84,6 +132,9 @@ public class ControladorStoryboard : MonoBehaviour
 
     public void Saltar()
     {
+        if (terminado) return;
+        terminado = true;
+
         SceneManager.LoadScene(escenaSiguiente);
 
         // Destruimos el objeto del storyboard después de cambiar de escena para limpiar memoria

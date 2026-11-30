@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
@@ -191,7 +192,10 @@ public class EthernetMinigame : MonoBehaviour
 
     void Update()
     {
-        if (playing) FitStage();
+        if (!playing) return;
+        FitStage();
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            Close(false);
     }
 
     // ------------------------------------------------------------------

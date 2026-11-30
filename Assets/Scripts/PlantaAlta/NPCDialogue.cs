@@ -2,38 +2,38 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Diálogo de un NPC con la tecla E.
-/// - Si "Scene To Load" tiene un nombre, la última línea muestra la pregunta Sí/No
-///   y al decir Sí se carga esa escena (minijuego).
+/// DiÃ¡logo de un NPC con la tecla E.
+/// - Si "Scene To Load" tiene un nombre, la Ãºltima lÃ­nea muestra la pregunta SÃ­/No
+///   y al decir SÃ­ se carga esa escena (minijuego).
 /// - Al regresar de ganar el minijuego, SOLO el NPC cuyo "Scene To Load" coincide
 ///   con el minijuego ganado dice las "Victory Lines".
 /// </summary>
 public class NPCDialogue : MonoBehaviour
 {
-    [Header("Diálogo inicial")]
+    [Header("DiÃ¡logo inicial")]
     [TextArea(2, 5)]
     public string[] lines;
 
-    [Tooltip("Nombre exacto de la escena del minijuego. Vacío = sin pregunta Sí/No")]
+    [Tooltip("Nombre exacto de la escena del minijuego. VacÃ­o = sin pregunta SÃ­/No")]
     public string sceneToLoad;
 
     [Header("Al regresar de ganar el minijuego")]
     [TextArea(2, 5)]
     public string[] victoryLines;
 
-    [Header("Diagnóstico (solo para pruebas)")]
-    [Tooltip("Actívalo solo en el NPC que quieres revisar (por ejemplo Gaby). Muestra un texto amarillo al cargar el mapa.")]
+    [Header("DiagnÃ³stico (solo para pruebas)")]
+    [Tooltip("ActÃ­valo solo en el NPC que quieres revisar (por ejemplo Gaby). Muestra un texto amarillo al cargar el mapa.")]
     public bool mostrarDiagnostico = false;
 
     bool playerNear;
 
-    // DIAGNOSTICO: texto en pantalla unos segundos al cargar el mapa (se puede borrar después)
+    // DIAGNOSTICO: texto en pantalla unos segundos al cargar el mapa (se puede borrar despuÃ©s)
     string diag;
     float diagHasta;
 
     void Start()
     {
-        // DIAGNOSTICO (puedes borrar esta línea cuando todo funcione)
+        // DIAGNOSTICO (puedes borrar esta lÃ­nea cuando todo funcione)
         if (mostrarDiagnostico && victoryLines != null && victoryLines.Length > 0)
         {
             diag = "[NPC " + name + "] ganado=" + EstadoJuego.minijuegoGanado
@@ -45,15 +45,15 @@ public class NPCDialogue : MonoBehaviour
             Debug.Log(diag);
         }
 
-        // Diálogo al regresar de ganar el minijuego
+        // DiÃ¡logo al regresar de ganar el minijuego
         if (!EstadoJuego.minijuegoGanado) return;
         if (string.IsNullOrEmpty(sceneToLoad)) return;
         if (victoryLines == null || victoryLines.Length == 0) return;
         if (DialogueManager.Instance == null) return;
 
-        // Solo reacciona el NPC del minijuego que se ganó.
-        // Si EstadoJuego.minijuegoGanadoEscena está vacío, se comporta como antes
-        // (compatibilidad por si algún minijuego todavía no la asigna).
+        // Solo reacciona el NPC del minijuego que se ganÃ³.
+        // Si EstadoJuego.minijuegoGanadoEscena estÃ¡ vacÃ­o, se comporta como antes
+        // (compatibilidad por si algÃºn minijuego todavÃ­a no la asigna).
         bool esMiMinijuego =
             string.IsNullOrEmpty(EstadoJuego.minijuegoGanadoEscena)
             || Normalizar(EstadoJuego.minijuegoGanadoEscena) == Normalizar(sceneToLoad);
@@ -65,21 +65,21 @@ public class NPCDialogue : MonoBehaviour
             return;
         }
 
-        // La victoria se "gasta" hasta que el diálogo de verdad se abre (ver MostrarVictoria)
+        // La victoria se "gasta" hasta que el diÃ¡logo de verdad se abre (ver MostrarVictoria)
         playerNear = true;
         StartCoroutine(MostrarVictoria());
     }
 
-    // Compara nombres de escena sin importar mayúsculas/minúsculas ni espacios sobrantes
-    // (Unity abre la escena aunque el nombre esté escrito con otra mayúscula, pero un == exacto fallaría)
+    // Compara nombres de escena sin importar mayÃºsculas/minÃºsculas ni espacios sobrantes
+    // (Unity abre la escena aunque el nombre estÃ© escrito con otra mayÃºscula, pero un == exacto fallarÃ­a)
     static string Normalizar(string n)
     {
         return string.IsNullOrEmpty(n) ? "" : n.Trim().ToLowerInvariant();
     }
 
     // DialogueManager.StartDialogue NO abre nada (y no avisa) mientras el storyboard o la pausa
-    // estén activos. Aquí esperamos a que se liberen (hasta 5 s) y solo "gastamos" la victoria
-    // cuando el diálogo ya está abierto, para no perderla.
+    // estÃ©n activos. AquÃ­ esperamos a que se liberen (hasta 5 s) y solo "gastamos" la victoria
+    // cuando el diÃ¡logo ya estÃ¡ abierto, para no perderla.
     System.Collections.IEnumerator MostrarVictoria()
     {
         yield return null;
@@ -127,22 +127,38 @@ public class NPCDialogue : MonoBehaviour
         if (DialogueManager.Instance == null) return;
         if (Keyboard.current == null) return;
 
-        bool avanzarDialogo = Keyboard.current.eKey.wasPressedThisFrame
-            || (!DialogueManager.Instance.IsChoosing
-                && (Keyboard.current.enterKey.wasPressedThisFrame
-                    || Keyboard.current.numpadEnterKey.wasPressedThisFrame));
+        DialogueManager dm = DialogueManager.Instance;
+        Keyboard k = Keyboard.current;
+
+        if (!dm.IsActive)
+        {
+            if (k.eKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame)
+                dm.StartDialogue(lines, sceneToLoad);
+            return;
+        }
+
+        if (dm.IsChoosing)
+        {
+            if (k.eKey.wasPressedThisFrame)
+                dm.ConfirmChoice();
+            return;
+        }
+
+        if (k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame)
+        {
+            dm.Previous();
+            return;
+        }
+
+        bool avanzarDialogo = k.eKey.wasPressedThisFrame
+            || k.enterKey.wasPressedThisFrame
+            || k.numpadEnterKey.wasPressedThisFrame
+            || k.spaceKey.wasPressedThisFrame
+            || k.rightArrowKey.wasPressedThisFrame
+            || k.dKey.wasPressedThisFrame;
 
         if (avanzarDialogo)
-        {
-            DialogueManager dm = DialogueManager.Instance;
-
-            if (!dm.IsActive)
-                dm.StartDialogue(lines, sceneToLoad);
-            else if (dm.IsChoosing)
-                dm.ConfirmChoice();
-            else
-                dm.Next();
-        }
+            dm.Next();
     }
 
     void OnTriggerEnter2D(Collider2D other)

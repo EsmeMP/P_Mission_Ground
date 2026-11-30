@@ -21,10 +21,11 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        // Si hay un diálogo abierto, Cassandra se queda quieta respirando
-        if (DialogoNPC.Activo)
+        // Si hay un diálogo abierto, el juego está en pausa o el panel de instrucciones está abierto, Cassandra se queda quieta respirando
+        if (DialogoNPC.Activo || PausaMenu.Pausado || PanelInstrucciones.Abierto)
         {
             direccion = Vector2.zero;
+            if (rb != null) rb.linearVelocity = Vector2.zero;
             ActualizarAnimacion(0f, 0f);
             return;
         }

@@ -68,6 +68,7 @@ public class Puntaje : MonoBehaviour
         {
             FuenteDialogos.AplicarEnPanel(panelResultado);
             panelResultado.SetActive(true);
+            NavegadorBotonesPanel.Activar(panelResultado);
         }
 
         Time.timeScale = 0f;

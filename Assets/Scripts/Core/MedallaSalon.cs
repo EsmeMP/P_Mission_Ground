@@ -31,7 +31,7 @@ public class MedallaSalon : MonoBehaviour
     AudioClip sonidoMedalla;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void Reiniciar()
+    public static void Reiniciar()
     {
         entregadaGitCatch = false;
         entregadaMemory = false;
